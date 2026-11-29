@@ -198,6 +198,7 @@ function moveParticle(particle, pixels) {
     );
 
     particle.vx *= 0.985;
+    particle.vx = Math.max(-water.maxSpeed, Math.min(water.maxSpeed, particle.vx))
 
     const nextX = particle.x + particle.vx;
     const nextY = particle.y + particle.vy;

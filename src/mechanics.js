@@ -21,12 +21,8 @@ function isPoisonFail() {
     return mechanics.poisoned >= mechanics.poisonLimit;
 }
 
-
-
 function getGateRect(i) {
     const gate = getLevel().gates[i];
-
-
     const closed = 1 - mechanics.gateOpen[i];
 
     if (gate.h >= gate.w) {
@@ -47,7 +43,7 @@ function isGateAt(x, y) {
         }
     }
 
-    return false
+    return false;
 }
 
 function isInRect(x, y, r) {
@@ -65,9 +61,6 @@ function touchSwitch(particle) {
         mechanics.switchFill[i]++;
 
         if (mechanics.switchFill[i] >= switches[i].need) {
-
-
-
             mechanics.switchDone[i] = true;
             playSound("release");
         }
@@ -85,7 +78,6 @@ function touchToxic(particle) {
         }
     }
 }
-
 
 function updateMechanics() {
     const gates = getLevel().gates || [];
@@ -213,7 +205,7 @@ function drawMechanics(ctx) {
 
     if (level.hint && !water.completed && !water.failed) {
         ctx.fillStyle = "#514332";
-        ctx.font = "bold 15px Nu nito";
+        ctx.font = "bold 15px Nunito"
         ctx.textAlign = "left";
         ctx.fillText(level.hint, 30, 45);
     }
