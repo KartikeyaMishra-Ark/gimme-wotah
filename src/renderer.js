@@ -138,12 +138,15 @@ function drawWorld(ctx, width, height) {
     soilCtx.globalCompositeOperation = "source-over";
 
     drawDrains(ctx, false);
+    drawZones(ctx, false);
     ctx.drawImage(soilRenderCanvas, 0, 0);
 
     drawWashroom(ctx);
     drawRocks(ctx);
     drawWaterSource(ctx);
     drawDrains(ctx, true);
+    drawGates(ctx);
+    drawZones(ctx, true);
 }
 
 function drawWaterSource(ctx) {
@@ -236,11 +239,6 @@ function drawWashroom(ctx) {
     ctx.fill();
     ctx.stroke();
 
-    ctx.fillStyle = "#72c6d6";
-    ctx.beginPath();
-    ctx.ellipse(880, 537, 31, 4, 0, 0, Math.PI * 2);
-    ctx.fill();
-
     drawShowerPipe(ctx);
 }
 
@@ -280,4 +278,3 @@ function drawShowerPipe(ctx) {
         ctx.fill();
     }
 }
-

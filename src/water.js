@@ -56,6 +56,9 @@ function isSolidAt(x, y, pixels) {
         if (px < 0 || px >= WIDTH || py < 0 || py >= HEIGHT) {
             return true;
         }
+        if (isGateAt(px, py)) {
+            return true;
+        }
 
         const index = (py * WIDTH + px) * 4;
 
@@ -153,6 +156,12 @@ function applyParticleInteractions() {
 
                 forces[j].x += nx * strength;
                 forces[j].y += ny * strength;
+
+                // toxic water slowly spoils whatever it touches
+                if (Boolean(a.toxic) !== Boolean(b.toxic) && Math.random() < 0.02) {
+                    a.toxic = true;
+                    b.toxic = true;
+                }
             }
 
             else if (distance > 7) {
@@ -193,6 +202,11 @@ function moveParticle(particle, pixels) {
     const nextX = particle.x + particle.vx;
     const nextY = particle.y + particle.vy;
     if (isTouchingPipe(nextX, nextY)) {
+        if (particle.toxic) {
+            mechanics.poisoned++;
+            return false;
+        }
+
         water.collected++;
 
         if (water.collected >= water.target) {
@@ -261,6 +275,12 @@ function updateWater() {
             water.lost++;
             water.particles.splice(i, 1);
         }
+        else if (touchSwitch(particle)) {
+            water.particles.splice(i, 1);
+        }
+        else {
+            touchToxic(particle);
+        }
     }
 
     if (water.completed && !water.recorded) {
@@ -273,7 +293,7 @@ function updateWater() {
         !water.completed &&
         !water.failed &&
         water.spawned >= water.budget &&
-        water.collected + water.particles.length < water.target
+        water.collected + water.particles.filter(p => !p.toxic).length < water.target
     ) {
         water.failed = true;
         playSound("fail");
@@ -360,9 +380,9 @@ function drawWater(ctx) {
         ctx.fillStyle = "#514332";
         ctx.textAlign = "center";
         ctx.font = "900 42px Nunito";
-        ctx.fillText("OUT OF WATER!", WIDTH / 2, 90);
+        ctx.fillText(isPoisonFail() ? "YUCK, TOXIC WATER!" : "OUT OF WATER!", WIDTH / 2, 90);
 
         ctx.font = "bold 20px Nunito";
-        ctx.fillText("Too much got lost. Hit RESTART.", WIDTH / 2, 125);
+        ctx.fillText(isPoisonFail() ? "The duck is not happy. Hit RESTART." : "Too much got lost. Hit RESTART.", WIDTH / 2, 125);
     }
 }

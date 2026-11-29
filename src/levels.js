@@ -50,6 +50,92 @@ const levels = [
         drains: [
             { x: 380, y: 470, w: 150, h: 90 }
         ]
+    },
+    {
+        name: "Locked Up",
+        hint: "Fill the VALVE to open the gate.",
+        sourceY: 165,
+        target: 60,
+        waterBudget: 420,
+        par: 1250,
+        ink: 2400,
+        rocks: [
+            [500, 150, 500, 330],
+            [500, 410, 500, 585]
+        ],
+        gates: [
+            { x: 489, y: 341, w: 22, h: 58 }
+        ],
+        switches: [
+            { x: 260, y: 290, w: 80, h: 45, need: 25, gate: 0 }
+        ],
+        drains: []
+    },
+    {
+        name: "Toxic Waste",
+        hint: "Toxic water spoils the shower. Go around it.",
+        sourceY: 165,
+        target: 60,
+        waterBudget: 380,
+        par: 1000,
+        ink: 2300,
+        rocks: [
+            [450, 300, 450, 585]
+        ],
+        toxic: [
+            { x: 560, y: 335, w: 150, h: 70 }
+        ],
+        drains: []
+    },
+    {
+        name: "Poisoned Valve",
+        hint: "Open the gate, then avoid the goo.",
+        sourceY: 180,
+        target: 55,
+        waterBudget: 460,
+        par: 1500,
+        ink: 2800,
+        rocks: [
+            [560, 150, 560, 310],
+            [560, 390, 560, 585]
+        ],
+        gates: [
+            { x: 549, y: 321, w: 22, h: 58 }
+        ],
+        switches: [
+            { x: 250, y: 250, w: 90, h: 50, need: 25, gate: 0 }
+        ],
+        toxic: [
+            { x: 650, y: 385, w: 130, h: 60 }
+        ],
+        drains: []
+    },
+    {
+        name: "Double Lock",
+        hint: "Two gates, two valves. Mind the goo.",
+        sourceY: 180,
+        target: 70,
+        waterBudget: 540,
+        par: 1800,
+        ink: 3200,
+        rocks: [
+            [330, 150, 330, 260],
+            [330, 330, 330, 585],
+            [640, 150, 640, 370],
+            [640, 430, 640, 585]
+        ],
+        gates: [
+            { x: 319, y: 271, w: 22, h: 48 },
+            { x: 629, y: 381, w: 22, h: 38 }
+        ],
+        switches: [
+            { x: 200, y: 215, w: 80, h: 40, need: 20, gate: 0 },
+            { x: 410, y: 340, w: 90, h: 45, need: 25, gate: 1 }
+        ],
+        toxic: [
+            { x: 520, y: 405, w: 90, h: 55 }
+        ],
+        drains: []
     }
 ];
 

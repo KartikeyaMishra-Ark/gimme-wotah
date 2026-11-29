@@ -80,14 +80,18 @@ function playSound(name) {
 function update() {
     updateDigging();
     updateWater();
+    updateMechanics();
+    updateTub();
 }
 
 function draw() {
     ctx.clearRect(0, 0, WIDTH, HEIGHT);
 
     drawWorld(ctx, WIDTH, HEIGHT);
+    drawTub(ctx);
     drawDigging(ctx);
     drawWater(ctx);
+    drawMechanics(ctx);
 }
 
 const STEP = 1000 / 60;
@@ -112,6 +116,8 @@ function gameLoop(time) {
 function restartGame() {
     resetDigging();
     resetWater();
+    resetMechanics();
+    resetTub();
     updateLevelUI();
 }
 
