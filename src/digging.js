@@ -40,10 +40,6 @@ function initializeTerrain() {
     t.globalCompositeOperation = "destination-out";
     t.fillRect(145, getLevel().sourceY - 10, 30, 25);
 
-    for (const gate of getLevel().gates || []) {
-        t.fillRect(gate.x, gate.y, gate.w, gate.h);
-    }
-
     t.globalCompositeOperation = "source-over";
 
     digging.pixels = null;
