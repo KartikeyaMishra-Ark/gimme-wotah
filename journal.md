@@ -5,3 +5,7 @@ I am trying to make ts game and it really is very complicated. I have created an
 # 28-11-20226 ~10hr
 
 Phew i have spend a lot of time refining ts and have finally made the base game as good as i possibly can. i have created the core game mechanic properly. water is still just paticles but i aint doing more to it anymore. added a little bit of digging sounds. created proper ui. the game even has basic levels now. i added a sewer which drains water so the playe will have to avoid it. i surprisingly did not run into as many problems while creatin g this as i could have. i could ship it right now and it could count as a proper project but i want to create proper levels and more complcated puzzle as well as new mechanics to make the game seem complete. 
+
+# 2-12-2026 ~12hr
+
+I have not been journaling since i was told it was not compulsory but i just had to add a small update. I have finished the game. I could ship this as it. it looks clean and works pretty well. i am writing this in the middle of re writing css. I have added so much that if i write everything in the journal its gonna be too long. I believe i have done good enough commits to show my journey but i believe its not enough so i will be journaling more often now. it just seems more complete. I am currently in the process of adding a main menu to the game. i will also be adding a lot of new levels as well as scrollable levels. at least i will try. this game has been going a little too smoothly as compared to my older projects but lets see if it is the same going forwards.
